@@ -1,0 +1,936 @@
+{
+  "meta": {
+    "doc": "rates",
+    "version": "2026.12.1",
+    "checked_at": "2026-12-07",
+    "next_review": "2027-01-01",
+    "notice": "본 계산은 공개 요금표(기준일 2026-12-07)로 계산한 추정입니다. 실제 청구액은 한전·도시가스 고지서가 기준입니다.",
+    "next_review_note": "연료비조정단가는 분기 1회(1·4·7·10월 1일), 도시가스 단가는 월·수시 갱신합니다."
+  },
+  "model": {
+    "month_days": 30,
+    "heater_max_hours": 24,
+    "breakeven_step_hours": 0.0166666667,
+    "boiler_savings_basis": "metered_fuel",
+    "boiler_savings_note": "고지서의 ㎥/MJ는 이미 연소된 연료량이므로, 보일러를 끌 때 아끼는 돈 = 하루 연료열량 × 가스단가 × (1+부가세). 효율은 같은 열량 비교(모드 B)에서만 쓴다."
+  },
+  "electricity": {
+    "provider": "한국전력공사",
+    "plan": "주택용(저압)",
+    "tiers": {
+      "other": [
+        {
+          "up_to": 200,
+          "rate": {
+            "value": 120.0,
+            "unit": "원/kWh",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          },
+          "basic": {
+            "value": 910,
+            "unit": "원/월",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          }
+        },
+        {
+          "up_to": 400,
+          "rate": {
+            "value": 214.6,
+            "unit": "원/kWh",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          },
+          "basic": {
+            "value": 1600,
+            "unit": "원/월",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          }
+        },
+        {
+          "up_to": null,
+          "rate": {
+            "value": 307.3,
+            "unit": "원/kWh",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          },
+          "basic": {
+            "value": 7300,
+            "unit": "원/월",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          }
+        }
+      ],
+      "summer": [
+        {
+          "up_to": 300,
+          "rate": {
+            "value": 120.0,
+            "unit": "원/kWh",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          },
+          "basic": {
+            "value": 910,
+            "unit": "원/월",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          }
+        },
+        {
+          "up_to": 450,
+          "rate": {
+            "value": 214.6,
+            "unit": "원/kWh",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          },
+          "basic": {
+            "value": 1600,
+            "unit": "원/월",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          }
+        },
+        {
+          "up_to": null,
+          "rate": {
+            "value": 307.3,
+            "unit": "원/kWh",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          },
+          "basic": {
+            "value": 7300,
+            "unit": "원/월",
+            "source": {
+              "org": "한국전력공사",
+              "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+              "url": "https://cyber.kepco.co.kr/",
+              "effective_from": "2023-11-09",
+              "checked_at": "2026-12-07",
+              "status": "A"
+            }
+          }
+        }
+      ]
+    },
+    "tiers_source": {
+      "org": "한국전력공사",
+      "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+      "url": "https://cyber.kepco.co.kr/",
+      "effective_from": "2023-11-09",
+      "checked_at": "2026-12-07",
+      "status": "A"
+    },
+    "superuser": {
+      "rate": {
+        "value": 736.2,
+        "unit": "원/kWh",
+        "source": {
+          "org": "한국전력공사",
+          "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+          "url": "https://cyber.kepco.co.kr/",
+          "effective_from": "2023-11-09",
+          "checked_at": "2026-12-07",
+          "status": "A"
+        }
+      },
+      "threshold": 1000,
+      "months": [
+        7,
+        8,
+        12,
+        1,
+        2
+      ],
+      "source": {
+        "org": "한국전력공사",
+        "doc": "전기공급약관 별표1 월간 전기요금표(주택용 저압)",
+        "url": "https://cyber.kepco.co.kr/",
+        "effective_from": "2023-11-09",
+        "checked_at": "2026-12-07",
+        "status": "A"
+      }
+    },
+    "climate": {
+      "value": 9.0,
+      "unit": "원/kWh",
+      "source": {
+        "org": "한국전력공사",
+        "doc": "전기공급약관 별표7 기후환경요금 운영지침",
+        "url": "https://online.kepco.co.kr/TEM059D00",
+        "effective_from": "2023-01-01",
+        "checked_at": "2026-12-07",
+        "status": "A"
+      }
+    },
+    "fuel_adjust": {
+      "value": 5.0,
+      "unit": "원/kWh",
+      "source": {
+        "org": "한국전력공사",
+        "doc": "2026년 4분기 연료비조정단가 산정내역(2026-09-21 공지)",
+        "url": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2759",
+        "effective_from": "2026-10-01",
+        "checked_at": "2026-12-07",
+        "status": "A",
+        "effective_to": "2026-12-31"
+      }
+    },
+    "fund_rate": {
+      "value": 0.027,
+      "unit": "비율",
+      "source": {
+        "org": "산업통상자원부",
+        "doc": "전기사업법 시행령 제36조(대통령령 제34543호)",
+        "url": "https://www.law.go.kr/",
+        "effective_from": "2025-07-01",
+        "checked_at": "2026-12-07",
+        "status": "A"
+      }
+    },
+    "vat_rate": {
+      "value": 0.1,
+      "unit": "비율",
+      "source": {
+        "org": "국세청",
+        "doc": "부가가치세법 제30조",
+        "url": "https://www.law.go.kr/",
+        "effective_from": null,
+        "checked_at": "2026-12-07",
+        "status": "A",
+        "basis": "상시 조항"
+      }
+    }
+  },
+  "gas": {
+    "regions": [
+      {
+        "id": "seoul",
+        "name": "서울",
+        "provider": "서울도시가스 외 5개사",
+        "heating_rate": {
+          "value": 22.5268,
+          "unit": "원/MJ",
+          "source": {
+            "org": "서울도시가스",
+            "doc": "가스요금표(서울, 2026-12-01 시행)",
+            "url": "https://www.seoulgas.co.kr/",
+            "effective_from": "2026-12-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "cooking_rate": {
+          "value": 22.5268,
+          "unit": "원/MJ",
+          "source": {
+            "org": "서울도시가스",
+            "doc": "가스요금표(서울, 2026-12-01 시행)",
+            "url": "https://www.seoulgas.co.kr/",
+            "effective_from": "2026-12-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "basic_fee": {
+          "value": 1250,
+          "unit": "원/월",
+          "source": {
+            "org": "서울도시가스",
+            "doc": "가스요금표(서울, 2026-12-01 시행)",
+            "url": "https://www.seoulgas.co.kr/",
+            "effective_from": "2026-12-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "correction_factor": {
+          "value": 0.994,
+          "unit": "-",
+          "source": {
+            "org": "서울도시가스",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "https://www.seoulgas.co.kr/",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "cross_check": {
+          "doc": "서울시 물가정보 도시가스 소비자요금(2026-11-01 조정)",
+          "url": "https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200012",
+          "result": "22.5268원/MJ 일치"
+        }
+      },
+      {
+        "id": "gyeonggi",
+        "name": "경기",
+        "provider": "삼천리·코원에너지서비스 등",
+        "heating_rate": {
+          "value": 22.6226,
+          "unit": "원/MJ",
+          "source": {
+            "org": "삼천리",
+            "doc": "도시가스 요금 단가표(경기도) — 2차 자료 경유",
+            "url": "https://www.samchully.co.kr/",
+            "effective_from": "2026-10-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "cooking_rate": {
+          "value": 22.6226,
+          "unit": "원/MJ",
+          "source": {
+            "org": "삼천리",
+            "doc": "도시가스 요금 단가표(경기도) — 2차 자료 경유",
+            "url": "https://www.samchully.co.kr/",
+            "effective_from": "2026-10-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "basic_fee": {
+          "value": 1250,
+          "unit": "원/월",
+          "source": {
+            "org": "삼천리",
+            "doc": "도시가스 요금 단가표(경기도) — 2차 자료 경유",
+            "url": "https://www.samchully.co.kr/",
+            "effective_from": "2026-10-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "correction_factor": {
+          "value": 0.994,
+          "unit": "-",
+          "source": {
+            "org": "삼천리",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "https://www.samchully.co.kr/",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "B",
+            "note": "경기 공급사 온압보정계수 공시 미확인 → 서울 값(0.9940) 적용. 고지서 MJ 입력을 권장."
+          }
+        },
+        "cross_check": {
+          "doc": "한국도시가스협회 시·도별 요금표(2차 자료)",
+          "url": "http://www.citygas.or.kr/info/charge.jsp"
+        }
+      },
+      {
+        "id": "incheon",
+        "name": "인천",
+        "provider": "인천도시가스·삼천리",
+        "heating_rate": {
+          "value": 22.5084,
+          "unit": "원/MJ",
+          "source": {
+            "org": "인천광역시",
+            "doc": "공공요금 안내 도시가스 요금(2026-08-01 기준)",
+            "url": "https://www.incheon.go.kr/eco/ECO020806",
+            "effective_from": "2026-08-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "cooking_rate": {
+          "value": 22.5084,
+          "unit": "원/MJ",
+          "source": {
+            "org": "인천광역시",
+            "doc": "공공요금 안내 도시가스 요금(2026-08-01 기준)",
+            "url": "https://www.incheon.go.kr/eco/ECO020806",
+            "effective_from": "2026-08-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "basic_fee": {
+          "value": 1000,
+          "unit": "원/월",
+          "source": {
+            "org": "인천광역시",
+            "doc": "공공요금 안내 도시가스 요금(2026-08-01 기준)",
+            "url": "https://www.incheon.go.kr/eco/ECO020806",
+            "effective_from": "2026-08-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "correction_factor": {
+          "value": 0.9945,
+          "unit": "-",
+          "source": {
+            "org": "인천광역시",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "https://www.incheon.go.kr/eco/ECO020806",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "cross_check": {
+          "doc": "인천광역시 공공요금 안내(온압보정계수 0.9945, 2026-06-01 적용)",
+          "url": "https://www.incheon.go.kr/eco/ECO020806"
+        }
+      },
+      {
+        "id": "busan",
+        "name": "부산",
+        "provider": "부산도시가스",
+        "heating_rate": {
+          "value": 23.2186,
+          "unit": "원/MJ",
+          "source": {
+            "org": "부산광역시",
+            "doc": "도시가스 요금표(2026-12-01 시행)",
+            "url": "https://www.busan.go.kr/depart/ecnmahgas05",
+            "effective_from": "2026-12-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "cooking_rate": {
+          "value": 23.2186,
+          "unit": "원/MJ",
+          "source": {
+            "org": "부산광역시",
+            "doc": "도시가스 요금표(2026-12-01 시행)",
+            "url": "https://www.busan.go.kr/depart/ecnmahgas05",
+            "effective_from": "2026-12-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "basic_fee": {
+          "value": 900,
+          "unit": "원/월",
+          "source": {
+            "org": "부산광역시",
+            "doc": "도시가스 요금표(2026-12-01 시행)",
+            "url": "https://www.busan.go.kr/depart/ecnmahgas05",
+            "effective_from": "2026-12-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "correction_factor": {
+          "value": 0.994,
+          "unit": "-",
+          "source": {
+            "org": "부산광역시",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "https://www.busan.go.kr/depart/ecnmahgas05",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "A"
+          }
+        },
+        "cross_check": {
+          "doc": "부산광역시 도시가스 요금표 — 주택용 변동 0.00%",
+          "url": "https://www.busan.go.kr/depart/ecnmahgas05"
+        }
+      },
+      {
+        "id": "daegu",
+        "name": "대구",
+        "provider": "대성에너지",
+        "heating_rate": {
+          "value": 23.7742,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(대구, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "cooking_rate": {
+          "value": 23.7742,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(대구, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "basic_fee": {
+          "value": 900,
+          "unit": "원/월",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(대구, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "correction_factor": {
+          "value": 0.994,
+          "unit": "-",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "B",
+            "note": "대구 온압보정계수 공시 미확인 → 서울 값 적용."
+          }
+        }
+      },
+      {
+        "id": "daejeon",
+        "name": "대전",
+        "provider": "CNCITY에너지",
+        "heating_rate": {
+          "value": 24.074,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(대전, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "cooking_rate": {
+          "value": 23.2332,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(대전, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "basic_fee": {
+          "value": 850,
+          "unit": "원/월",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(대전, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "correction_factor": {
+          "value": 0.994,
+          "unit": "-",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "B",
+            "note": "대전 온압보정계수 공시 미확인 → 서울 값 적용. 취사·난방 단가가 달라 난방 단가를 적용."
+          }
+        }
+      },
+      {
+        "id": "gwangju",
+        "name": "광주",
+        "provider": "해양에너지",
+        "heating_rate": {
+          "value": 23.297,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(광주, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "cooking_rate": {
+          "value": 22.0252,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(광주, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "basic_fee": {
+          "value": 750,
+          "unit": "원/월",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(광주, 2026-11-01 사용분) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-11-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "correction_factor": {
+          "value": 0.994,
+          "unit": "-",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "B",
+            "note": "광주 온압보정계수 공시 미확인 → 서울 값 적용."
+          }
+        }
+      },
+      {
+        "id": "ulsan",
+        "name": "울산",
+        "provider": "경동도시가스",
+        "heating_rate": {
+          "value": 22.877,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(울산, 2026-07-01 조정) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-07-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "cooking_rate": {
+          "value": 22.877,
+          "unit": "원/MJ",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(울산, 2026-07-01 조정) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-07-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "basic_fee": {
+          "value": 778,
+          "unit": "원/월",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "시·도별 도시가스 요금표(울산, 2026-07-01 조정) — 2차 자료 경유",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-07-01",
+            "checked_at": "2026-12-07",
+            "status": "B"
+          }
+        },
+        "correction_factor": {
+          "value": 0.994,
+          "unit": "-",
+          "source": {
+            "org": "한국도시가스협회",
+            "doc": "온압보정계수 고시(2026-06-01 적용)",
+            "url": "http://www.citygas.or.kr/info/charge.jsp",
+            "effective_from": "2026-06-01",
+            "checked_at": "2026-12-07",
+            "status": "B",
+            "note": "울산 온압보정계수 공시 미확인 → 서울 값 적용."
+          }
+        }
+      }
+    ],
+    "vat_rate": {
+      "value": 0.1,
+      "unit": "비율",
+      "source": {
+        "org": "국세청",
+        "doc": "부가가치세법 제30조",
+        "url": "https://www.law.go.kr/",
+        "effective_from": null,
+        "checked_at": "2026-12-07",
+        "status": "A",
+        "basis": "상시 조항"
+      }
+    },
+    "monthly_heat_value": {
+      "note": "고지서에 MJ가 있으면 그 값을 우선 사용한다. 지역별 월 공시가 없으면 default(서울 2026-12 공시)를 적용하고 화면에서 '대체값'으로 표시한다.",
+      "default": {
+        "value": 42.533,
+        "unit": "MJ/㎥",
+        "month": "2026-12",
+        "source": {
+          "org": "서울도시가스",
+          "doc": "월 평균열량 공시(2026-12, 공급사 공시·집계 경유)",
+          "url": "https://www.seoulgas.co.kr/",
+          "effective_from": "2026-12-01",
+          "checked_at": "2026-12-07",
+          "status": "B"
+        }
+      },
+      "by_region": {
+        "seoul": {
+          "2026-12": {
+            "value": 42.533,
+            "unit": "MJ/㎥",
+            "month": "2026-12",
+            "source": {
+              "org": "서울도시가스",
+              "doc": "월 평균열량 공시(2026-12)",
+              "url": "https://www.seoulgas.co.kr/",
+              "effective_from": "2026-12-01",
+              "checked_at": "2026-12-07",
+              "status": "B"
+            }
+          }
+        }
+      },
+      "legal_range": {
+        "min": 41.0,
+        "max": 44.4,
+        "unit": "MJ/㎥",
+        "source": {
+          "org": "한국가스공사",
+          "doc": "열량제도 안내(도시가스 1㎥당 41.0~44.4MJ)",
+          "url": "https://www.kogas.or.kr/",
+          "effective_from": null,
+          "checked_at": "2026-12-07",
+          "status": "A",
+          "basis": "상시 고시"
+        }
+      }
+    },
+    "wholesale": {
+      "value": 20.8495,
+      "unit": "원/MJ",
+      "source": {
+        "org": "한국가스공사",
+        "doc": "도시가스용 천연가스 도매요금(2026-12-01 기준)",
+        "url": "https://www.kogas.or.kr/",
+        "effective_from": "2026-12-01",
+        "checked_at": "2026-12-07",
+        "status": "A"
+      }
+    }
+  },
+  "constants": {
+    "kwh_to_mj": {
+      "value": 3.6,
+      "unit": "MJ/kWh",
+      "source": {
+        "org": "산업통상자원부",
+        "doc": "에너지법 시행규칙 [별표] 에너지열량환산기준 비고5·6 (1kWh=860kcal, 1cal=4.1868J)",
+        "url": "https://www.law.go.kr/",
+        "effective_from": "2022-11-21",
+        "checked_at": "2026-12-07",
+        "status": "A",
+        "note": "860kcal×4.1868J=3,600.6kJ → 3.6MJ"
+      }
+    },
+    "boiler_efficiency": {
+      "default": 0.92,
+      "unit": "비율",
+      "options": [
+        {
+          "value": 0.92,
+          "label": "콘덴싱(친환경 1종, 92% 이상)"
+        },
+        {
+          "value": 0.81,
+          "label": "일반형(친환경 2종 기체, 81% 이상)"
+        }
+      ],
+      "source": {
+        "org": "환경부",
+        "doc": "대기관리권역의 대기환경개선에 관한 특별법 시행규칙 [별표5] 가정용 보일러 인증기준",
+        "url": "https://www.law.go.kr/",
+        "effective_from": "2020-04-03",
+        "checked_at": "2026-12-07",
+        "status": "A"
+      }
+    },
+    "heater_efficiency": {
+      "default": 1.0,
+      "unit": "비율",
+      "options": [
+        {
+          "value": 1.0,
+          "label": "이론값(전기→열 100%)"
+        },
+        {
+          "value": 0.88,
+          "label": "공시 난방효율 예시 0.88"
+        },
+        {
+          "value": 0.85,
+          "label": "공시 난방효율 예시 0.85"
+        }
+      ],
+      "source": {
+        "org": "한국에너지공단",
+        "doc": "효율관리제도 제품 공시(전기온풍기 난방효율 0.85~0.88)",
+        "url": "https://eep.energy.or.kr/",
+        "checked_at": "2026-12-07",
+        "status": "B",
+        "note": "저항식 히터는 전력이 전부 열이 되지만 공시 난방효율은 0.85~0.88로 신고된다. 기본값은 이론값 1.00.",
+        "basis": "상시(제품 공시)"
+      }
+    }
+  },
+  "assumptions": [
+    "월 30일 기준, 검침일·일할 계산 없음",
+    "히터는 정격 소비전력으로 연속 가동(실사용은 정격의 0.9~1.0배)",
+    "전기 부가세 10%·전력산업기반기금 2.7%를 유효단가에 반영",
+    "가스 난방분은 기본료를 제외(보일러를 꺼도 기본료는 부과)",
+    "보일러 효율은 실내에 전달되는 열 기준, 히터 효율은 이론값 100%"
+  ],
+  "exclusions": [
+    "복지·대가족 할인, 에너지캐시백",
+    "지역난방·집단에너지, 심야전기(경부하 요금)",
+    "히트펌프(에어컨 난방) COP",
+    "계량기 교체비, TV수신료, 원단위 절사 차이",
+    "검침일 차이에 따른 일할 계산"
+  ],
+  "partner": {
+    "enabled": false,
+    "network": "쿠팡파트너스",
+    "status": "미가입·미승인 (원석님 확인 전)",
+    "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "slots": [
+      {
+        "id": "smalls",
+        "match": "short",
+        "title": "보조 난방 소모품",
+        "items": [
+          "전기요",
+          "문풍지",
+          "난방텐트"
+        ]
+      },
+      {
+        "id": "heaters",
+        "match": "long",
+        "title": "고효율 히터·온풍기",
+        "items": [
+          "PTC 히터",
+          "세라믹 온풍기",
+          "리모컨 히터"
+        ]
+      },
+      {
+        "id": "power",
+        "match": "tier3",
+        "title": "절전·대기전력 차단",
+        "items": [
+          "대기전력 차단 멀티탭",
+          "절전형 타이머"
+        ]
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "히터가 보일러보다 싸다는데 맞나요?",
+      "a": "같은 열량을 내는 기준으로는 아닙니다. 전기히터는 같은 열을 내는 데 보일러의 1.6~3.7배(3단계·2,000W 기준)가 듭니다. 이 계산기는 '집 전체 보일러를 끄고 히터로 방 하나만 데우는' 경우의 하루 손익분기 시간을 보여 줍니다."
+    },
+    {
+      "q": "지난달 전기 사용량은 고지서 어디에 있나요?",
+      "a": "한전 고지서의 '사용량' 칸(예: 320kWh)입니다. 월 요금만 알고 있으면 입력 화면의 '월 요금으로 역산'을 쓰면 됩니다. TV수신료나 복지할인이 섞이면 몇 kWh 차이가 날 수 있습니다."
+    },
+    {
+      "q": "가스 사용량을 모르면 어떻게 하나요?",
+      "a": "가스 사용량을 비우면 전기 요금만으로 계산합니다. 누진 3단계까지 남은 시간과 1kWh당 실제 단가를 보여 주고, 가스 사용량(㎥·MJ·요금)을 넣으면 손익분기 시간이 나옵니다. 추정값을 임의로 채우지 않습니다."
+    },
+    {
+      "q": "기본료가 400kWh에서 오르는데 계산에 반영되나요?",
+      "a": "반영됩니다. 손익분기 시간은 후보 시간마다 청구액 전체를 다시 계산해 차액을 비교하므로, 400kWh를 넘으며 기본료가 1,600원에서 7,300원으로 뛰는 구간도 그대로 들어갑니다."
+    },
+    {
+      "q": "요금이 바뀌면 어떻게 되나요?",
+      "a": "화면의 '계산 근거 및 적용 요금표'가 data(요금표)를 그대로 읽어 그립니다. 값과 출처·적용기간이 같은 파일에서 나오므로 숫자와 근거가 어긋나지 않습니다. 연료비조정단가는 분기마다(1·4·7·10월 1일) 갱신합니다."
+    }
+  ]
+}

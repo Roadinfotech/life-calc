@@ -1,0 +1,11 @@
+{
+  "name": "heating-breakeven",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "우리집 난방비 손익분기 계산기 — 정적 웹툴 (빌드 없음)",
+  "scripts": {
+    "test": "node tests/calc.test.js",
+    "serve": "python3 -m http.server 4173"
+  }
+}

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리집 난방비 계산기 — 보일러 vs 전기히터 손익분기 (2026 요금)</title>
+<meta name="description" content="지난 전기·가스 사용량 4개로 히터 하루 몇 시간까지가 보일러보다 싼지, 누진 3단계 진입까지 계산합니다. 요금 기준일과 출처를 화면에 표시합니다.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보일러 틀까, 히터 틀까? — 우리집 난방비 손익분기 계산기">
+<meta property="og:description" content="지난 고지서 숫자 4개면 30초. 히터 하루 몇 시간까지가 보일러보다 싼지, 누진 3단계까지 같이 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1220'/%3E%3Cpath d='M16 6c3 4 6 6.2 6 10.2A6 6 0 0 1 10 16.5C10 12 14 10.5 16 6z' fill='%23F59E0B'/%3E%3Cpath d='M16 14c1.4 2 2.8 3 2.8 5a2.8 2.8 0 1 1-5.6 0c0-2 1.4-3 2.8-5z' fill='%23FFF7ED'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "우리집 난방비 계산기",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "KRW" },
+  "description": "지난 전기·가스 사용량으로 전기히터와 보일러의 하루 손익분기 시간을 계산합니다. 누진 3단계 진입 시점과 적용 요금표 출처를 함께 보여 줍니다.",
+  "inLanguage": "ko-KR"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4.2 5.6 8 8.6 8 14a8 8 0 0 1-16 0C8 11.6 11.8 8.6 16 3z"/><path class="brand__core" d="M16 13.5c1.9 2.6 3.6 3.9 3.6 6.2a3.6 3.6 0 1 1-7.2 0c0-2.3 1.7-3.6 3.6-6.2z"/></svg>
+      <span>우리집 난방비 계산기</span>
+    </a>
+    <span class="ratebadge" id="rateBadge" title="화면의 모든 숫자가 이 날짜의 공개 요금표로 계산됩니다">
+      <span class="dot" aria-hidden="true"></span>요금 기준일 <b id="rateBadgeDate">2026-12-07</b>
+    </span>
+  </div>
+</header>
+
+<div class="expired" id="expiredBanner" role="status" hidden>
+  <div class="wrap" id="expiredText"></div>
+</div>
+
+<main>
+  <!-- ============================================================ 히어로 -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow"><span>겨울 난방비</span> · 보일러 vs 전기히터</p>
+        <h1>보일러 틀까,<br>히터 틀까?</h1>
+        <p class="lede">지난 고지서 숫자 4개면 30초. 누진 3단계까지 같이 계산합니다.</p>
+        <ul class="hero__facts">
+          <li><b>누진 3단계</b> 진입 시점</li>
+          <li><b>하루 손익분기</b> 시간</li>
+          <li><b>출처·기준일</b> 화면 표시</li>
+        </ul>
+      </div>
+      <div class="hero__sample" aria-hidden="true">
+        <div class="sample-card">
+          <p class="sample-card__kicker">이런 답이 나옵니다</p>
+          <p class="sample-card__metric">7시간 42분</p>
+          <p class="sample-card__label">히터 하루 가동 한계<br><span>(보일러를 끄고 방 하나만 데울 때)</span></p>
+          <div class="sample-card__foot">
+            <span>보일러 끄면 하루 <b>5,587원</b> 절약</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 입력 -->
+  <section class="calc" id="calc">
+    <div class="wrap calc__grid">
+      <form class="card form" id="calcForm" novalidate>
+        <div class="form__head">
+          <h2>우리 집 숫자</h2>
+          <p>고지서에 있는 값 그대로 넣으면 됩니다. 모르는 항목은 비워 두세요.</p>
+        </div>
+
+        <!-- 1 -->
+        <fieldset class="step" id="stepU">
+          <legend class="step__legend">
+            <span class="step__num">1</span>
+            <span class="step__title">지난달 전기 사용량</span>
+            <span class="step__req">필수</span>
+          </legend>
+          <div class="field field--inline">
+            <label class="sr" for="u">지난달 전기 사용량</label>
+            <div class="input-unit">
+              <input id="u" name="u" type="number" inputmode="numeric" min="0" max="3000" step="1" placeholder="예: 320" autocomplete="off" required>
+              <span class="unit">kWh</span>
+            </div>
+            <button type="button" class="ghost-btn" id="openInvert" aria-expanded="false" aria-controls="invertPanel">월 요금으로 역산</button>
+          </div>
+          <p class="hint">한전 고지서의 <b>‘사용량’</b> 칸(예: 320kWh)입니다. 12월 고지서라면 11월 사용분입니다.</p>
+          <div class="invert" id="invertPanel" hidden>
+            <label class="sr" for="invertWon">지난달 전기요금</label>
+            <div class="input-unit input-unit--sm">
+              <input id="invertWon" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 62910">
+              <span class="unit">원</span>
+            </div>
+            <button type="button" class="ghost-btn" id="doInvert">역산</button>
+            <p class="invert__out" id="invertOut" role="status"></p>
+          </div>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset class="step" id="stepHouse">
+          <legend class="step__legend">
+            <span class="step__num">2</span>
+            <span class="step__title">우리 집</span>
+            <span class="step__opt">프리셋</span>
+          </legend>
+          <div class="chips" role="group" aria-label="집 프리셋">
+            <button type="button" class="chip" data-house="studio">원룸 23㎡</button>
+            <button type="button" class="chip" data-house="two">투룸 46㎡</button>
+            <button type="button" class="chip" data-house="small">59㎡</button>
+            <button type="button" class="chip" data-house="apt">84㎡</button>
+            <button type="button" class="chip" data-house="none">직접</button>
+          </div>
+          <p class="hint" id="houseHint">프리셋은 <b>히터 소비전력</b>만 채웁니다. 가스 사용량은 평균값이 확인되지 않아 비워 둡니다 — 고지서 값을 넣어 주세요.</p>
+
+          <div class="field field--stack">
+            <div class="field__row">
+              <label for="gas">지난겨울 월 가스 사용량 <span class="opt">선택</span></label>
+              <div class="seg" role="group" aria-label="가스 입력 단위">
+                <button type="button" class="seg__btn is-on" data-gas-unit="m3">㎥</button>
+                <button type="button" class="seg__btn" data-gas-unit="mj">MJ</button>
+                <button type="button" class="seg__btn" data-gas-unit="won">요금</button>
+              </div>
+            </div>
+            <div class="input-unit">
+              <input id="gas" name="gas" type="number" inputmode="decimal" min="0" step="0.1" placeholder="예: 160" autocomplete="off">
+              <span class="unit" id="gasUnitLabel">㎥</span>
+            </div>
+            <p class="hint" id="gasHint">비우면 전기 요금만 계산합니다(손익분기 시간은 가스 사용량이 있어야 나옵니다).</p>
+          </div>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset class="step" id="stepWatt">
+          <legend class="step__legend">
+            <span class="step__num">3</span>
+            <span class="step__title">히터 소비전력</span>
+            <span class="step__req">필수</span>
+          </legend>
+          <div class="chips" role="group" aria-label="히터 소비전력 프리셋">
+            <button type="button" class="chip" data-watt="400">400W</button>
+            <button type="button" class="chip" data-watt="800">800W</button>
+            <button type="button" class="chip is-on" data-watt="1200">1,200W</button>
+            <button type="button" class="chip" data-watt="2000">2,000W</button>
+          </div>
+          <div class="field field--inline field--narrow">
+            <label class="sr" for="watt">히터 소비전력</label>
+            <div class="input-unit">
+              <input id="watt" name="watt" type="number" inputmode="numeric" min="50" max="6000" step="10" value="1200" autocomplete="off" required>
+              <span class="unit">W</span>
+            </div>
+            <span class="hint hint--inline">제품 표기의 <b>정격 소비전력</b> 기준입니다.</span>
+          </div>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset class="step" id="stepRegion">
+          <legend class="step__legend">
+            <span class="step__num">4</span>
+            <span class="step__title">지역</span>
+            <span class="step__req">가스 요금</span>
+          </legend>
+          <div class="field field--inline">
+            <label class="sr" for="region">지역</label>
+            <select id="region" name="region"></select>
+            <div class="input-unit input-unit--sm" id="customRateWrap" hidden>
+              <input id="customRate" type="number" inputmode="decimal" min="0" step="0.0001" placeholder="예: 23.5000">
+              <span class="unit">원/MJ</span>
+            </div>
+          </div>
+          <p class="hint" id="regionHint">도시가스 요금은 시·도 승인 사항이라 같은 지역도 공급사별로 다를 수 있습니다.</p>
+        </fieldset>
+
+        <details class="advanced" id="advanced">
+          <summary>고급 설정 <span>(보일러 효율 · 특수 세대)</span></summary>
+          <div class="advanced__body">
+            <div class="field field--inline">
+              <label for="boilerEff">보일러 효율</label>
+              <select id="boilerEff"></select>
+            </div>
+            <div class="field field--inline">
+              <label for="heaterEff">히터 효율</label>
+              <select id="heaterEff"></select>
+            </div>
+            <div class="check">
+              <label><input type="checkbox" id="isDistrict"> 지역난방(집단에너지) 세대</label>
+              <label><input type="checkbox" id="isNight"> 심야전기 요금제</label>
+            </div>
+            <p class="hint">이 두 경우는 요금 구조가 달라 이 계산기 범위 밖입니다. 체크하면 계산을 멈추고 안내합니다.</p>
+          </div>
+        </details>
+
+        <p class="form__error" id="formError" role="alert" hidden></p>
+        <button class="submit" type="submit" id="submitBtn">
+          <span>계산하기</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form__legal">계산은 브라우저에서만 이루어지고, 입력한 숫자는 서버로 보내지 않습니다.</p>
+      </form>
+
+      <aside class="card side-note">
+        <h2>이 계산기가 답하는 것</h2>
+        <div class="note-item note-item--a">
+          <span class="note-item__tag">A · 보일러를 끌 때</span>
+          <p>“보일러를 끄고 <b>방 하나만</b> 히터로 데우면, 하루 몇 시간까지가 이득인가.” 아끼는 돈은 지금 내는 <b>난방 가스비 전액</b>입니다.</p>
+        </div>
+        <div class="note-item note-item--b">
+          <span class="note-item__tag">B · 같은 열량이면</span>
+          <p>같은 열을 낼 때 히터는 보일러의 <b>1.6~3.7배</b>입니다. 보일러를 켜 둔 채 히터를 더 쓰면 언제나 손해입니다.</p>
+        </div>
+        <p class="side-note__foot">두 사실을 함께 보여 주는 것이 이 계산기의 원칙입니다.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================ 결과 -->
+  <section class="result" id="result" hidden>
+    <div class="wrap">
+
+      <!-- ① 결론 배너 -->
+      <div class="verdict" id="verdict" role="status" aria-live="polite">
+        <div class="verdict__head">
+          <span class="verdict__kicker" id="verdictKicker">보일러를 끈다면</span>
+          <button class="info-btn" id="verdictInfo" type="button" aria-label="이 숫자의 근거 보기" title="근거 보기">i</button>
+        </div>
+        <p class="verdict__metric" id="verdictMetric">—</p>
+        <p class="verdict__metric-label" id="verdictMetricLabel"></p>
+        <p class="verdict__headline" id="verdictHeadline"></p>
+        <p class="verdict__sub" id="verdictSub"></p>
+        <div class="verdict__chips" id="verdictChips"></div>
+      </div>
+
+      <!-- ② 모드 B 고정 경고 -->
+      <p class="same-heat" id="sameHeat">
+        <span class="same-heat__tag">단</span>
+        <span id="sameHeatText"></span>
+      </p>
+
+      <!-- ③ 누진 게이지 -->
+      <div class="card block" id="gaugeBlock">
+        <div class="block__head">
+          <h2>누진 3단계 게이지</h2>
+          <p>한전 주택용(저압) · 12~2월 구간</p>
+        </div>
+        <div class="gauge" id="gauge">
+          <div class="gauge__track">
+            <div class="gauge__zone gauge__zone--1" style="width:20%"></div>
+            <div class="gauge__zone gauge__zone--2" style="width:20%"></div>
+            <div class="gauge__zone gauge__zone--3" style="width:60%"></div>
+            <div class="gauge__ghost" id="gaugeGhost" hidden><span id="gaugeGhostLabel"></span></div>
+            <div class="gauge__now" id="gaugeNow"><span id="gaugeNowLabel"></span></div>
+          </div>
+          <div class="gauge__axis" aria-hidden="true">
+            <span style="left:0%">0</span><span style="left:20%">200</span><span style="left:40%">400</span><span style="left:100%">1,000kWh</span>
+          </div>
+        </div>
+        <p class="gauge__msg" id="gaugeMsg"></p>
+        <p class="gauge__note" id="gaugeNote"></p>
+      </div>
+
+      <!-- ④ 비교표 -->
+      <div class="card block" id="tableBlock">
+        <div class="block__head">
+          <h2>이번 달 비교</h2>
+          <div class="assist-ctrl">
+            <label for="assistHours">보조 사용</label>
+            <input id="assistHours" type="number" min="0" max="24" step="0.5" value="4" inputmode="decimal">
+            <span>시간/일</span>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table class="compare" id="compareTable">
+            <caption class="sr" id="compareCaption">보일러 유지, 보조 사용, 보일러 정지 세 경우의 월 요금 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">보일러 유지</th>
+                <th scope="col">히터 <span id="thAssist">4</span>시간<br><span class="th-sub">(보조 사용)</span></th>
+                <th scope="col">히터만<br><span class="th-sub">(보일러 정지)</span></th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="tableNote"></p>
+      </div>
+
+      <!-- ⑤ 공유 -->
+      <div class="card block share" id="shareBlock">
+        <div class="share__copy">
+          <h2>이 결과 저장하기</h2>
+          <p>이미지로 저장해 두면 기준일과 출처가 함께 따라갑니다. 링크에는 숫자만 담깁니다(개인정보 없음).</p>
+        </div>
+        <div class="share__actions">
+          <button type="button" class="btn btn--primary" id="saveCard">결과 카드 저장</button>
+          <button type="button" class="btn" id="copyLink">링크 복사</button>
+        </div>
+        <p class="share__status" id="shareStatus" role="status"></p>
+        <div class="share__preview" id="cardPreview" hidden><img id="cardImage" alt="계산 결과 카드 미리보기"></div>
+      </div>
+
+      <!-- ⑥ 제휴 (기본 숨김: 쿠팡파트너스 미승인) -->
+      <div class="partner" id="partnerBlock" hidden></div>
+
+      <!-- ⑦ 근거 -->
+      <details class="basis" id="basis">
+        <summary>
+          <span>계산 근거 및 적용 요금표</span>
+          <span class="basis__date">기준일 <b id="basisDate">2026-12-07</b></span>
+        </summary>
+        <div class="basis__body" id="basisBody">
+          <p class="basis__loading">요금표를 불러오는 중…</p>
+        </div>
+      </details>
+
+      <!-- ⑧ FAQ -->
+      <section class="faq" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <details><summary>히터가 보일러보다 싸다는데 맞나요?</summary><div><p>같은 열량을 내는 기준으로는 아닙니다. 전기히터는 같은 열을 내는 데 보일러의 1.6~3.7배(3단계·2,000W 기준)가 듭니다. 이 계산기는 ‘집 전체 보일러를 끄고 히터로 방 하나만 데우는’ 경우의 하루 손익분기 시간을 보여 줍니다.</p></div></details>
+        <details><summary>지난달 전기 사용량은 고지서 어디에 있나요?</summary><div><p>한전 고지서의 ‘사용량’ 칸(예: 320kWh)입니다. 월 요금만 알고 있으면 입력 화면의 ‘월 요금으로 역산’을 쓰면 됩니다. TV수신료나 복지할인이 섞이면 몇 kWh 차이가 날 수 있습니다.</p></div></details>
+        <details><summary>가스 사용량을 모르면 어떻게 하나요?</summary><div><p>가스 사용량을 비우면 전기 요금만으로 계산합니다. 누진 3단계까지 남은 시간과 1kWh당 실제 단가를 보여 주고, 가스 사용량(㎥·MJ·요금)을 넣으면 손익분기 시간이 나옵니다. 추정값을 임의로 채우지 않습니다.</p></div></details>
+        <details><summary>기본료가 400kWh에서 오르는데 계산에 반영되나요?</summary><div><p>반영됩니다. 손익분기 시간은 후보 시간마다 청구액 전체를 다시 계산해 차액을 비교하므로, 400kWh를 넘으며 기본료가 1,600원에서 7,300원으로 뛰는 구간도 그대로 들어갑니다.</p></div></details>
+        <details><summary>요금이 바뀌면 어떻게 되나요?</summary><div><p>화면의 ‘계산 근거 및 적용 요금표’가 rates.json을 그대로 읽어 그립니다. 값과 출처·적용기간이 같은 파일에서 나오므로 숫자와 근거가 어긋나지 않습니다. 연료비조정단가는 분기마다(1·4·7·10월 1일) 갱신합니다.</p></div></details>
+      </section>
+
+      <p class="disclaimer" id="disclaimer">본 계산은 한전·도시가스 공개 요금표로 계산한 추정입니다. 실제 청구액은 고지서가 기준입니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="footer__brand">우리집 난방비 계산기</p>
+    <p class="footer__meta">
+      <span>요금 기준일 <b id="footerDate">2026-12-07</b></span>
+      <span>다음 갱신 예정 <b id="footerNext">2027-01-01</b></span>
+    </p>
+    <p class="footer__legal">공개 요금표 기반 추정치이며, 실제 청구액은 한전·도시가스 고지서가 기준입니다. 이 계산기는 회원가입·서버 저장이 없습니다.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta" hidden>
+  <button type="button" class="sticky-cta__btn" id="stickyBtn">계산하기</button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
