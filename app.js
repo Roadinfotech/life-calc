@@ -771,6 +771,17 @@ async function copyLink() {
   setTimeout(() => { status.textContent = ''; }, 4000);
 }
 
+/** PNG를 파일로 내려받는다(공유 미지원·실패 시 대체 경로). */
+function downloadBlob(blob) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'heating-breakeven-card.png';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+}
+
 async function saveCard() {
   const { a } = state.last || {};
   if (!a) return;
@@ -796,18 +807,18 @@ async function saveCard() {
     $('#cardPreview').hidden = false;
 
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: '우리집 난방비 손익분기', text: `히터 하루 ${a.banner.metricValue}까지` });
-      status.textContent = '공유했습니다.';
-    } else {
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'heating-breakeven-card.png';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(link.href), 4000);
-      status.textContent = '이미지를 저장했습니다. (기준일·출처가 함께 저장됩니다)';
+      try {
+        await navigator.share({ files: [file], title: '우리집 난방비 손익분기', text: `히터 하루 ${a.banner.metricValue}까지` });
+        status.textContent = '공유했습니다.';
+        return;
+      } catch (err) {
+        // 사용자가 공유 시트를 닫은 경우와, 공유 자체가 실패한 경우를 나눈다.
+        if (err?.name === 'AbortError') { status.textContent = '공유를 취소했습니다. 카드는 아래 미리보기에서 저장할 수 있습니다.'; return; }
+        // 공유가 실패하면 아래 다운로드로 넘어간다.
+      }
     }
+    downloadBlob(blob);
+    status.textContent = '이미지를 저장했습니다. (기준일·출처가 함께 저장됩니다)';
   } catch (err) {
     status.textContent = `카드 저장에 실패했습니다: "${err?.message || err}". 브라우저에서 다시 시도해 주세요.`;
   }
