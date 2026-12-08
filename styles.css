@@ -655,8 +655,8 @@ select:focus-visible { border-color: var(--accent); }
   .ratebadge { font-size: 11px; }
   .brand span { font-size: 14px; }
   .step__title { font-size: 14.5px; }
-  .chips { gap: 5px; }
-  .chip { padding: 0 10px; }
+  .chips { gap: 4px; }
+  .chip { padding: 0 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
