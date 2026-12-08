@@ -28,6 +28,18 @@ const HOUSE_PRESETS = {
   apt: { watt: 2000, label: '84㎡' },
 };
 
+/**
+ * 저전력 히터 참고 영역의 판매 링크 설정(제휴).
+ * 쿠팡파트너스 승인 전에는 enabled:false — 링크도 공정위 고지 문구도 화면에 그리지 않는다.
+ * 승인 후 products의 URL을 채우고 enabled를 true로 바꾸면 각 카드에 '제품 보기'와
+ * 고지 문구가 함께 표시된다. (rates.json의 partner 슬롯과 별개 설정)
+ */
+const HEATER_LINKS = {
+  enabled: false,
+  disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+  products: { 400: '', 600: '', 800: '' },
+};
+
 const state = {
   rates: null,
   last: null,
@@ -346,7 +358,40 @@ function renderResult(a) {
   renderGauge(a);
   renderTable(a);
   renderPartner(a);
+  renderHeaterGuide(a);
   renderBasis(a);
+}
+
+/**
+ * 저전력 히터 규격 참고(결과 하단).
+ * 월 전기료는 지금 이 집의 1kWh당 단가로 계산한 증가분 추정이다(하루 8시간·30일).
+ * 제휴 링크는 HEATER_LINKS.enabled일 때만 붙인다.
+ */
+function renderHeaterGuide(a) {
+  const rate = Number(a.unitRate) || 0;
+  $$('[data-heater-won]').forEach((el) => {
+    const w = Number(el.dataset.heaterWon);
+    const kwh = (w / 1000) * 8 * 30;
+    el.textContent = `약 ${won(Math.round((kwh * rate) / 10) * 10)}`;
+  });
+
+  $$('.heater-card__link').forEach((el) => el.remove());
+  const note = $('#heaterLinkNote');
+  if (!note) return;
+  if (!HEATER_LINKS.enabled) { note.textContent = ''; return; }
+
+  $$('[data-heater-guide]').forEach((card) => {
+    const href = HEATER_LINKS.products[card.dataset.heaterGuide];
+    if (!href) return;
+    const link = document.createElement('a');
+    link.className = 'heater-card__link';
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener sponsored';
+    link.textContent = '제품 보기';
+    card.appendChild(link);
+  });
+  note.textContent = HEATER_LINKS.disclosure;
 }
 
 /**
@@ -656,7 +701,7 @@ function openBasisAtRates() {
   first?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (first) {
     first.style.transition = 'background-color .3s';
-    first.style.backgroundColor = '#FFF7ED';
+    first.style.backgroundColor = '#F3F4F6';
     setTimeout(() => { first.style.backgroundColor = ''; }, 1500);
   }
 }

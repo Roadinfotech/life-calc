@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roadinfotech.github.io/life-calc/sitemap.xml
