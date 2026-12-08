@@ -10,7 +10,7 @@ const FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun 
 
 const INK = '#111827';
 const LABEL = '#6B7280';
-const MUTED = '#9CA3AF';
+const MUTED = '#667085';
 const LINE = '#E5E8EB';
 const WARN = '#B54708';
 
