@@ -77,12 +77,12 @@ function draw(ctx, data) {
   // 결론
   ctx.fillStyle = LABEL;
   ctx.font = `400 16px ${FONT}`;
-  ctx.fillText(kicker || '하루 손익분기', 80, 244);
+  ctx.fillText(kicker || '하루 손익분기', 80, 250);
 
   ctx.fillStyle = INK;
-  const metricSize = metric && metric.length > 7 ? 64 : 76;
+  const metricSize = metric && metric.length > 7 ? 64 : 78;
   ctx.font = `700 ${metricSize}px ${FONT}`;
-  ctx.fillText(metric || '—', 78, 360);
+  ctx.fillText(metric || '—', 78, 380);
 
   const headline = noGas
     ? '까지는 3단계 진입 전입니다'
@@ -91,7 +91,7 @@ function draw(ctx, data) {
       : '까지가 보일러보다 쌉니다';
   ctx.fillStyle = INK;
   ctx.font = `500 26px ${FONT}`;
-  ctx.fillText(headline, 80, 424);
+  ctx.fillText(headline, 80, 444);
 
   ctx.fillStyle = LABEL;
   ctx.font = `400 19px ${FONT}`;
@@ -99,10 +99,10 @@ function draw(ctx, data) {
     noGas
       ? '가스 사용량을 넣으면 하루 손익분기 시간이 나옵니다'
       : '보일러를 끄고 방 하나만 데울 때',
-    80, 472,
+    80, 492,
   );
 
-  rule(ctx, 524);
+  rule(ctx, 540);
 
   // 3~4행 요약
   const rows = [];
@@ -110,11 +110,12 @@ function draw(ctx, data) {
   if (multiple) rows.push(['같은 열량이면 보일러의', `${multiple.toFixed(1)}배`]);
   if (cutText) rows.push(['3단계(400kWh) 진입까지', cutText]);
   if (a.gas && a.assist) rows.push([`보일러 켜 둔 채 히터 ${a.assist.hours}시간`, `월 ${a.assist.delta > 0 ? '+' : ''}${wonText(a.assist.delta)}`]);
-  if (!rows.length) rows.push(['1kWh당 실제 부담', `${Math.round(a.unitRate)}원`]);
+  if (!cutText || !a.gas) rows.push(['지금 1kWh당 실제 부담', `${Math.round(a.unitRate)}원`]);
 
-  const rowH = 88;
+  const rowTop = 540;
+  const rowH = Math.min(190, Math.floor((1150 - rowTop) / rows.length));
   rows.forEach((row, i) => {
-    const top = 524 + rowH * i;
+    const top = rowTop + rowH * i;
     const mid = top + rowH / 2;
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = LABEL;

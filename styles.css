@@ -336,7 +336,7 @@ select:focus-visible { border-color: var(--accent); }
   margin-top: 4px; font-size: 13px; color: var(--label); line-height: 1.65; max-width: 64ch;
 }
 .verdict__chips {
-  margin-top: 18px; border-top: 1px solid var(--line); max-width: 640px;
+  margin-top: 18px; border-top: 1px solid var(--line);
 }
 .verdict.is-warn .verdict__metric { color: var(--ink); }
 
