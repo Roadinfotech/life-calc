@@ -30,14 +30,23 @@ const HOUSE_PRESETS = {
 
 /**
  * 저전력 히터 참고 영역의 판매 링크 설정(제휴).
- * 쿠팡파트너스 승인 전에는 enabled:false — 링크도 공정위 고지 문구도 화면에 그리지 않는다.
- * 승인 후 products의 URL을 채우고 enabled를 true로 바꾸면 각 카드에 '제품 보기'와
- * 고지 문구가 함께 표시된다. (rates.json의 partner 슬롯과 별개 설정)
+ * enabled:false로 두면 링크도 공정위 고지 문구도 화면에 그리지 않는다.
+ * 지금은 쿠팡 파트너스 제품 링크 3종(400·600·800W)과 모델명을 넣고 켜 둔 상태라
+ * 각 카드에 '쿠팡에서 보기'와 고지 문구가 함께 표시된다. (rates.json의 partner 슬롯과 별개 설정)
  */
 const HEATER_LINKS = {
-  enabled: false,
+  enabled: true,
   disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-  products: { 400: '', 600: '', 800: '' },
+  products: {
+    400: 'https://link.coupang.com/a/ji1ZoC3X0C',
+    600: 'https://link.coupang.com/a/ji12n1qJYO',
+    800: 'https://link.coupang.com/a/ji15pw8Qii',
+  },
+  models: {
+    400: '신일 SEH-CB400AT',
+    600: '신일 SEH-SY600WAT',
+    800: '신일 SEH-SY800CP',
+  },
 };
 
 const state = {
@@ -66,6 +75,7 @@ async function init() {
   paintMeta();
   buildControls();
   bindEvents();
+  renderHeaterLinks();
   hydrateFromUrl();
   setupStickyCta();
 }
@@ -375,23 +385,46 @@ function renderHeaterGuide(a) {
     el.textContent = `약 ${won(Math.round((kwh * rate) / 10) * 10)}`;
   });
 
-  $$('.heater-card__link').forEach((el) => el.remove());
-  const note = $('#heaterLinkNote');
-  if (!note) return;
-  if (!HEATER_LINKS.enabled) { note.textContent = ''; return; }
+  renderHeaterLinks();
+}
 
-  $$('[data-heater-guide]').forEach((card) => {
-    const href = HEATER_LINKS.products[card.dataset.heaterGuide];
+/**
+ * 히터 카드의 쿠팡 파트너스 링크·공정위 고지.
+ * HEATER_LINKS.enabled일 때만 붙는다. 계산 전에도 보이도록 초기화 때 한 번,
+ * 결과를 그릴 때 한 번 호출한다(중복 삽입은 기존 링크를 지우고 다시 그린다).
+ */
+function renderHeaterLinks() {
+  const cards = $$('[data-heater-guide]');
+  cards.forEach((card) => {
+    const old = card.querySelector('.heater-card__link');
+    if (old) old.remove();
+  });
+
+  const note = $('#heaterDisclosure');
+  if (!HEATER_LINKS.enabled) {
+    if (note) { note.textContent = ''; note.hidden = true; }
+    return;
+  }
+
+  cards.forEach((card) => {
+    const key = card.dataset.heaterGuide;
+    const href = HEATER_LINKS.products[key];
     if (!href) return;
     const link = document.createElement('a');
     link.className = 'heater-card__link';
     link.href = href;
     link.target = '_blank';
-    link.rel = 'noopener sponsored';
-    link.textContent = '제품 보기';
+    link.rel = 'noopener noreferrer sponsored';
+    link.textContent = '쿠팡에서 보기';
+    const label = HEATER_LINKS.models[key] ? `${HEATER_LINKS.models[key]} 상품` : `${key}W 히터`;
+    link.setAttribute('aria-label', `${label} — 쿠팡 상품 페이지 새 창에서 열기`);
     card.appendChild(link);
   });
-  note.textContent = HEATER_LINKS.disclosure;
+
+  if (note) {
+    note.textContent = HEATER_LINKS.disclosure;
+    note.hidden = false;
+  }
 }
 
 /**

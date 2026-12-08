@@ -481,10 +481,16 @@ select:focus-visible { border-color: var(--accent); }
 .heater__head h2 { font-size: 15px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
 .heater__head p { font-size: 12.5px; color: var(--label); margin-top: 4px; line-height: 1.6; }
 .heater__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-.heater-card { border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 14px 14px 10px; }
+.heater-card {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 14px 14px 12px;
+}
 .heater-card__watt {
   font-size: 17px; font-weight: 600; color: var(--ink);
   font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+}
+.heater-card__model {
+  margin-top: 1px; font-size: 11.5px; color: var(--label); letter-spacing: -.01em;
 }
 .heater-card__spec { margin-top: 8px; }
 .heater-card__spec > div {
@@ -497,11 +503,21 @@ select:focus-visible { border-color: var(--accent); }
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .heater-card__link {
-  display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 500;
-  color: var(--accent); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  align-self: stretch; margin-top: 12px; padding: 8px 10px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-xs);
+  background: var(--surface); color: var(--accent);
+  font-size: 12.5px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em;
+  text-decoration: none; transition: background .15s, border-color .15s;
 }
-.heater-card__link:hover { text-decoration: underline; }
+.heater-card__link::after { content: "↗"; font-size: 11px; opacity: .7; }
+.heater-card__link:hover { background: var(--accent-soft); border-color: #BFD0F8; }
 .heater__note { margin-top: 12px; font-size: 11.5px; color: var(--label); line-height: 1.65; }
+.heater__disclosure {
+  margin: 14px 0 0; padding: 10px 12px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-xs);
+  font-size: 11.5px; color: var(--text-2); line-height: 1.6; letter-spacing: -.005em;
+}
 
 /* 근거 아코디언 */
 .basis {

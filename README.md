@@ -59,6 +59,8 @@ python3 -m http.server 4173
   기본료 점프(400kWh)까지 반영한다.
 - 요금 상수는 `calc.js`에 없다. 테스트가 `rates.json`의 단가가 코드에 박혀 있는지 검사한다.
 - 쿠팡파트너스 슬롯은 `rates.json`의 `partner.enabled: false`로 숨겨져 있다(미승인 상태).
+- 결과 하단 히터 3종(400·600·800W) 카드는 `app.js`의 `HEATER_LINKS`로 쿠팡 파트너스 제품 링크가 연결되어 있고,
+  카드마다 '쿠팡에서 보기' 버튼과 공정위 고지 문구가 노출된다. 링크를 끄려면 `HEATER_LINKS.enabled`를 `false`로 둔다.
 
 ## 배포
 
